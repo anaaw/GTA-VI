@@ -83,7 +83,7 @@ function lerFoto(foto){
         // try/catch = "tenta fazer isso; se der erro, cai no catch"
 
         try {
-            mostrarAviso("Crie sua conta ou entre com o login para continuar.(Sujeito ao limite gratuito de uso)")
+            mostrarAviso("Crie sua conta ou entre com o login para continuar.(Sujeito ao LIMITE GRATUITO de uso)")
             // await = espera a IA responder antes de continuar
             let desenho = await puter.ai.txt2img("Transforme a pessoa desta foto em um personagem de videogame no estilo de arte de capa do GTA VI, de meio corpo. Preserve a semelhança do rosto, a expressão, a pose, as proporções, as roupas e os acessórios. Renderize com contornos externos pretos grossos, linhas de tinta finas por dentro, blocos de cor limpos, sombreamento em camadas estilo cel shading, gradientes pictóricos e um grão de impressão sutil. Use cores vibrantes de pôr do sol de Miami só na iluminação do personagem: luz pêssego e âmbar nos destaques e sombras azul-violeta. Mantenha anatomia realista, a direção original da luz e transições suaves na pele. Fundo totalmente transparente: sem cenário, sem céu, sem chão, sem sombra projetada, sem logotipo e sem texto.",
 
