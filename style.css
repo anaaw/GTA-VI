@@ -311,7 +311,9 @@ button {
     }
 }
 
-
+@keyframes pulsar-texto {
+    50% { opacity: 0.4; }
+}
 
 /* CELULAR */
 @media (max-width: 600px) {

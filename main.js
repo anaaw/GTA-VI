@@ -7,6 +7,7 @@ let nome = document.querySelector(".nome")
 let personagem = document.querySelector(".personagem")
 let botoes = document.querySelectorAll(".avatar, .voce") // as 3 bolinhas + a selfie
 let aviso = document.querySelector(".aviso")
+// ALTERADO: removida a linha do msgCarregando
 
 // TROCAR DE PERSONAGEM
 // Recebe: nome, caminho da imagem, cor e o botão que foi clicado
@@ -76,6 +77,8 @@ function lerFoto(foto){
     botao.classList.add("carregando") // começa a pulsar
     botao.dataset.nome = "Carregando..." // NOVO: troca o texto do balão
 
+    // ALTERADO: removida a linha msgCarregando.classList.add("mostrar")
+
     let leitor = new FileReader() // FileReader = Leitor de arquivos
     leitor.readAsDataURL(foto.files[0]) // transforma a foto em URL (link)
 
@@ -114,8 +117,8 @@ function lerFoto(foto){
 
         // NOVO: terminou (deu certo ou erro)
         botao.classList.remove("carregando") // para de pulsar
+        // ALTERADO: removida a linha msgCarregando.classList.remove("mostrar")
         botao.dataset.nome = "Sua selfie"   // volta o texto original do balão
         foto.value = "" // limpa o input pra dar pra escolher a mesma foto de novo
     }
 }
-
