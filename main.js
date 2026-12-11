@@ -74,6 +74,7 @@ function lerFoto(foto){
 
     let botao = foto.parentElement // o <label> do 📸
     botao.classList.add("carregando") // começa a pulsar
+    botao.dataset.nome = "Carregando..." // NOVO: troca o texto do balão
 
     let leitor = new FileReader() // FileReader = Leitor de arquivos
     leitor.readAsDataURL(foto.files[0]) // transforma a foto em URL (link)
@@ -81,13 +82,22 @@ function lerFoto(foto){
     leitor.onload = async function(){
 
         // try/catch = "tenta fazer isso; se der erro, cai no catch"
-
         try {
-            mostrarAviso("Crie sua conta ou entre com o login para continuar.(Sujeito ao LIMITE GRATUITO de uso)")
+            // NOVO: AVISOS DIFERENTES
+            // localStorage guarda no navegador da pessoa, mesmo recarregando a página
+            // (pra testar de novo: localStorage.removeItem("jaViuAvisoLogin") no console)
+            if (!localStorage.getItem("jaViuAvisoLogin")) {
+                // 1ª vez: explica o login
+                mostrarAviso("Crie sua conta ou entre com o login na IA Puter para gerar sua foto.")
+                localStorage.setItem("jaViuAvisoLogin", "sim")
+            } else {
+                // Próximas vezes: só o limite
+                mostrarAviso("Lembrete: Sujeito ao LIMITE de uso GRATUITO da IA para as gerações da suas fotos.")
+            }
+
             // await = espera a IA responder antes de continuar
             let desenho = await puter.ai.txt2img("Transforme a pessoa desta foto em um personagem de videogame no estilo de arte de capa do GTA VI, de meio corpo. Preserve a semelhança do rosto, a expressão, a pose, as proporções, as roupas e os acessórios. Renderize com contornos externos pretos grossos, linhas de tinta finas por dentro, blocos de cor limpos, sombreamento em camadas estilo cel shading, gradientes pictóricos e um grão de impressão sutil. Use cores vibrantes de pôr do sol de Miami só na iluminação do personagem: luz pêssego e âmbar nos destaques e sombras azul-violeta. Mantenha anatomia realista, a direção original da luz e transições suaves na pele. Fundo totalmente transparente: sem cenário, sem céu, sem chão, sem sombra projetada, sem logotipo e sem texto.",
-
-               {
+                {
                     model: "replicate:openai/gpt-image-2.5-flare",
                     provider: "openai",
                     input_image: leitor.result,
@@ -98,11 +108,14 @@ function lerFoto(foto){
             escolherPersonagem("Você", desenho, '#b9b604', botao)
 
         } catch (erro) {
-            console.log("Erro ao gerar a imagem:", erro) 
+            console.log("Erro ao gerar a imagem:", erro)
             mostrarAviso("Infelizmente não deu para gerar sua selfie :( Tente novamente.")
         }
 
+        // NOVO: terminou (deu certo ou erro)
         botao.classList.remove("carregando") // para de pulsar
-        foto.value = "" // limpa o input, assim dá pra escolher a mesma foto outra vez
+        botao.dataset.nome = "Sua selfie"   // volta o texto original do balão
+        foto.value = "" // limpa o input pra dar pra escolher a mesma foto de novo
     }
 }
+

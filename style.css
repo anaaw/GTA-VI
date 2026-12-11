@@ -69,6 +69,7 @@ body::before {
     margin: auto;       
     height: 80vh;       
     width:auto;
+    max-width: 100%;
     object-fit: contain;
     object-position: bottom;
     z-index: 2;
@@ -236,6 +237,13 @@ button {
     cursor: wait; /* cursor de "aguarde" */
 }
 
+.voce.carregando::after{
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    background: #ffd319;
+    color: #000000;
+}
+
 
 /* AVISO DE ERRO */
 .aviso {
@@ -333,4 +341,4 @@ button {
         max-width: none;
         text-align: center;
     }
-}}
+}
